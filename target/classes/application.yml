@@ -1,0 +1,55 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: videoapp-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/videoapp?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:not-configured}
+            client-secret: ${GOOGLE_CLIENT_SECRET:not-configured}
+            scope:
+              - openid
+              - email
+              - profile
+              - https://www.googleapis.com/auth/drive.readonly
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  frontend:
+    url: ${FRONTEND_URL:http://localhost:4200}
+  default-admin:
+    email: ${DEFAULT_ADMIN_EMAIL:admin@videoapp.com}
+    name: ${DEFAULT_ADMIN_NAME:Platform Admin}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+  security:
+    jwt:
+      secret: ${JWT_SECRET:VGhpc0lzQVN1ZmZpY2llbnRseUxvbmdCYXNlNjRTZWNyZXRLZXlGb3JKV1RUb2tlbg==}
+      expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+  google-drive:
+    enabled: ${GOOGLE_DRIVE_ENABLED:false}
+    credentials-path: ${GOOGLE_DRIVE_CREDENTIALS_PATH:}
+  google-auth:
+    client-id: ${GOOGLE_CLIENT_ID:not-configured}
